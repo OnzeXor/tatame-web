@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-q6E2HjmHhqz2msZc/LQGQYI5XU5wfDgE01T/s+FmrnM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://pgtqbyjptchywhfrysjr.supabase.co; connect-src 'self' https://pgtqbyjptchywhfrysjr.supabase.co wss://pgtqbyjptchywhfrysjr.supabase.co; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D0D0E">
-<title>Graduo · Chamada e gestão para academias de jiu-jitsu</title>
-<meta name="description" content="Chamada em segundos, graduação, alunos sumidos e aula experimental no celular do professor. Teste 7 dias grátis. A partir de R$ 60 por mês.">
-<meta property="og:title" content="Graduo · A chamada da sua academia em segundos">
+<title>Graduo · Chamada por foto para academias de jiu-jitsu</title>
+<meta name="description" content="Tire uma foto da turma e a chamada está feita. Graus, prontos para graduar, alunos sumidos e aula experimental no celular do professor. 7 dias grátis. A partir de R$ 39 por mês.">
+<meta property="og:title" content="Graduo · Uma foto da turma. Chamada feita.">
 <meta property="og:description" content="Presença, faixas e graus, alunos sumidos e aula experimental. Funciona no celular, até sem internet. 7 dias grátis.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -27,11 +29,11 @@
     } catch (e) {}
   })();
 </script>
-  <script type="module" crossorigin src="./assets/inicio-h1bPD_4m.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/config-CA1qBLC1.js">
-  <link rel="modulepreload" crossorigin href="./assets/ui-l0Hoi7QW.js">
+  <script type="module" crossorigin src="./assets/inicio-B73bTKK5.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/config-Cp-lvLMh.js">
+  <link rel="modulepreload" crossorigin href="./assets/ui-DCkM8PgS.js">
   <link rel="stylesheet" crossorigin href="./assets/config-7jYfaVq-.css">
-  <link rel="stylesheet" crossorigin href="./assets/inicio-yxIslOP0.css">
+  <link rel="stylesheet" crossorigin href="./assets/inicio-BSGzTq6J.css">
 </head>
 <body class="site">
 
@@ -39,8 +41,8 @@
   <div class="wrap nav-in">
     <a class="marca" href="#topo" aria-label="Graduo, início"><span class="marca-ic" aria-hidden="true"></span><b>Graduo</b></a>
     <nav class="nav-links" aria-label="Seções">
+      <a href="#foto">Chamada por foto</a>
       <a href="#recursos">Recursos</a>
-      <a href="#como">Como funciona</a>
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
@@ -57,9 +59,9 @@
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-txt">
-        <p class="pill"><span class="ms f">bolt</span>Feito para o professor, no tatame</p>
-        <h1>A chamada da sua academia em <em>segundos</em>.</h1>
-        <p class="lead">Presença, faixas e graus, alunos sumidos e aula experimental. Tudo no celular do professor, até sem internet.</p>
+        <p class="pill"><span class="ms f">photo_camera</span>Chamada por foto, sem equipamento</p>
+        <h1>Uma foto da turma. <em>Chamada feita.</em></h1>
+        <p class="lead">Fotografe a turma no fim do treino e o Graduo reconhece cada aluno. Graus, quem está pronto para graduar e quem sumiu, tudo no celular do professor.</p>
         <div class="hero-cta">
           <a class="b b-gold b-lg" href="app.html?criar=1">Começar 7 dias grátis<span class="ms">arrow_forward</span></a>
           <a class="b b-ghost b-lg" href="#planos">Ver planos</a>
@@ -67,25 +69,52 @@
         <ul class="hero-ok">
           <li><span class="ms">check</span>Sem cartão para testar</li>
           <li><span class="ms">check</span>Sem instalar nada</li>
-          <li><span class="ms">check</span>A partir de R$ 60/mês</li>
+          <li><span class="ms">check</span>A partir de R$ 39/mês</li>
         </ul>
       </div>
 
       <div class="hero-vis" aria-hidden="true">
         <div class="glow"></div>
-        <div class="phone">
+        <div class="phone foto-demo">
           <div class="ph-top">
-            <div class="ph-bar"><span class="ph-logo"></span><div><b>Equipe Leão</b><small>Chamada · terça, 19h</small></div></div>
+            <div class="ph-bar"><span class="ph-logo"></span><div><b>Chamada por foto</b><small>Equipe Leão · terça, 19h</small></div></div>
           </div>
-          <div class="ph-stats"><div><b id="phP">0</b><small>Vieram</small></div><div><b>16</b><small>Alunos</small></div><div><b id="phPct">0%</b><small>Presença</small></div></div>
-          <div class="ph-grid" id="phGrid"></div>
-          <div class="ph-nav"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+          <div class="cena" id="cena">
+            <div class="tatame-chao"></div>
+            <div class="scan"></div>
+          </div>
+          <div class="ph-sheet" id="phSheet">
+            <div class="ph-sheet-h"><b id="phRec">Reconhecendo…</b><small id="phRecSub">a foto não sai do celular</small></div>
+            <div class="ph-chips" id="phChips"></div>
+            <div class="ph-ok" id="phOk"><span class="ms">check</span>Confirmar presença</div>
+          </div>
         </div>
-        <div class="float f1"><span class="ms f">military_tech</span><div><b>Graduação registrada</b><small>Rafael · azul, 3º grau</small></div></div>
-        <div class="float f2"><span class="ms f">person_search</span><div><b>3 alunos sumidos</b><small>Mensagem pronta no WhatsApp</small></div></div>
+        <div class="float f1"><span class="ms f">military_tech</span><div><b>Pronto para graduar</b><small>Rafael · 24 aulas no grau</small></div></div>
+        <div class="float f2"><span class="ms f">person_search</span><div><b>9 de 9 reconhecidos</b><small>em 1 foto, sem catraca</small></div></div>
       </div>
     </div>
     <div class="faixa" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- Chamada por foto -->
+  <section class="sec claro foto-sec" id="foto">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <p class="eyebrow">Chamada por foto</p>
+        <h2>A turma toda numa foto.<br>Sem catraca, sem fila, sem caderno.</h2>
+        <p class="sub">Funciona com a câmera do celular que você já tem. Quanto mais você usa, melhor ele reconhece.</p>
+      </div>
+      <ol class="passos-foto">
+        <li class="rv"><span class="pf-ic"><span class="ms f">photo_camera</span></span><span class="pf-n">1</span><h3>Fotografe a turma</h3><p>No fim do treino, todo mundo de frente. Ou escolha uma foto da galeria.</p></li>
+        <li class="rv"><span class="pf-ic"><span class="ms f">person_search</span></span><span class="pf-n">2</span><h3>O Graduo reconhece</h3><p>Ele acha cada rosto e sugere quem é. Tudo acontece no próprio celular, em segundos.</p></li>
+        <li class="rv"><span class="pf-ic"><span class="ms f">task_alt</span></span><span class="pf-n">3</span><h3>Você confere e confirma</h3><p>Corrija quem ele não reconheceu com um toque. Pronto: a presença de todo mundo está marcada.</p></li>
+      </ol>
+      <div class="foto-garantias rv">
+        <div><span class="ms">lock</span><b>A foto não sai do celular</b><small>Nada é enviado para a internet. O Graduo guarda só uma “assinatura” do rosto, e só de quem autorizou (LGPD).</small></div>
+        <div><span class="ms">trending_up</span><b>Aprende com a sua turma</b><small>Cada chamada confirmada melhora o reconhecimento da próxima.</small></div>
+        <div><span class="ms">touch_app</span><b>Prefere tocar no nome?</b><small>A chamada por toque continua lá, para turma pequena ou aluno novo.</small></div>
+      </div>
+    </div>
   </section>
 
   <!-- Dor -->
@@ -120,8 +149,8 @@
         </article>
         <article class="bx rv">
           <span class="bx-ic"><span class="ms f">military_tech</span></span>
-          <h3>Faixas e graus</h3>
-          <p>Graduação de cada aluno, com histórico e frequência desde a última. Adulto e infantil.</p>
+          <h3>Prontos para graduar</h3>
+          <p>Você define quantas aulas valem um grau. O Graduo conta e mostra quem já chegou lá.</p>
         </article>
         <article class="bx rv">
           <span class="bx-ic"><span class="ms f">person_search</span></span>
@@ -134,9 +163,9 @@
           <p>Agende, lembre e matricule. E um link para os alunos trazerem amigos e família.</p>
         </article>
         <article class="bx rv">
-          <span class="bx-ic"><span class="ms f">groups</span></span>
-          <h3>Equipe com acesso próprio</h3>
-          <p>Cada professor entra com o próprio e-mail. Você, como admin, decide quem faz o quê.</p>
+          <span class="bx-ic"><span class="ms f">family_restroom</span></span>
+          <h3>Link do aluno e dos pais</h3>
+          <p>Cada aluno ganha um link para acompanhar faixa, graus e treinos do mês. Os pais adoram.</p>
         </article>
         <article class="bx rv">
           <span class="bx-ic"><span class="ms f">wifi_off</span></span>
@@ -146,7 +175,7 @@
         <article class="bx wide rv">
           <span class="bx-ic"><span class="ms f">insights</span></span>
           <h3>Os números da academia</h3>
-          <p>Frequência, média por aula, desempenho por professor e quantas experimentais viraram matrícula.</p>
+          <p>Frequência, média por aula, professores, aniversariantes do mês e quantas experimentais viraram matrícula.</p>
           <div class="mini-bars" aria-hidden="true"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:71%"></i><i style="--h:64%"></i><i style="--h:83%"></i><i style="--h:77%"></i><i style="--h:92%"></i></div>
         </article>
       </div>
@@ -169,6 +198,25 @@
     </div>
   </section>
 
+  <!-- Comparativo -->
+  <section class="sec claro comp-sec" id="comparar">
+    <div class="wrap estreito">
+      <div class="sec-h rv">
+        <p class="eyebrow">Compare</p>
+        <h2>Chamada por foto pelo menor preço.</h2>
+      </div>
+      <div class="comp rv" role="table" aria-label="Graduo comparado a outros apps">
+        <div class="comp-r comp-h" role="row"><span role="columnheader"></span><span role="columnheader" class="nos">Graduo</span><span role="columnheader">Outros apps de academia</span></div>
+        <div class="comp-r" role="row"><span role="cell">Chamada por foto da turma</span><span role="cell" class="nos"><span class="ms">check_circle</span></span><span role="cell">Só em alguns</span></div>
+        <div class="comp-r" role="row"><span role="cell">Funciona sem internet</span><span role="cell" class="nos"><span class="ms">check_circle</span></span><span role="cell">Raramente</span></div>
+        <div class="comp-r" role="row"><span role="cell">Alunos e professores</span><span role="cell" class="nos">Sem limite</span><span role="cell">Muitos cobram por faixa de alunos</span></div>
+        <div class="comp-r" role="row"><span role="cell">Fidelidade ou taxa de adesão</span><span role="cell" class="nos">Nenhuma</span><span role="cell">Varia</span></div>
+        <div class="comp-r" role="row"><span role="cell">Preço com chamada por foto</span><span role="cell" class="nos"><b>a partir de R$ 39/mês</b></span><span role="cell">de R$ 69 a mais de R$ 200/mês</span></div>
+      </div>
+      <p class="comp-nota rv">Preços públicos de apps de gestão para academias de jiu-jitsu com chamada por foto, consultados em dezembro de 2026.</p>
+    </div>
+  </section>
+
   <!-- Planos -->
   <section class="sec escuro" id="planos">
     <div class="wrap">
@@ -180,31 +228,31 @@
       <div class="precos">
         <article class="preco rv">
           <h3>Mensal</h3>
-          <p class="valor"><small>R$</small><b>100</b><span>/mês</span></p>
+          <p class="valor"><small>R$</small><b>59</b><span>/mês</span></p>
           <p class="cobr">Cobrado todo mês</p>
           <a class="b b-line b-block" href="app.html?criar=1&amp;plano=mensal">Começar grátis</a>
         </article>
         <article class="preco rv">
           <h3>Semestral</h3>
-          <p class="valor"><small>R$</small><b>75</b><span>/mês</span></p>
-          <p class="cobr">R$ 450 a cada 6 meses <em>Economize R$ 150</em></p>
+          <p class="valor"><small>R$</small><b>49</b><span>/mês</span></p>
+          <p class="cobr">R$ 294 a cada 6 meses <em>Economize R$ 60</em></p>
           <a class="b b-line b-block" href="app.html?criar=1&amp;plano=semestral">Começar grátis</a>
         </article>
         <article class="preco top rv">
           <span class="tag">Melhor preço</span>
           <h3>Anual</h3>
-          <p class="valor"><small>R$</small><b>60</b><span>/mês</span></p>
-          <p class="cobr">R$ 720 por ano <em>Economize R$ 480</em></p>
+          <p class="valor"><small>R$</small><b>39</b><span>/mês</span></p>
+          <p class="cobr">R$ 468 por ano <em>Economize R$ 240</em></p>
           <a class="b b-gold b-block" href="app.html?criar=1&amp;plano=anual">Começar grátis</a>
         </article>
       </div>
       <ul class="inclui rv">
         <li><span class="ms">check_circle</span>Chamada por toque e por foto</li>
-        <li><span class="ms">check_circle</span>Faixas, graus e histórico</li>
+        <li><span class="ms">check_circle</span>Prontos para graduar</li>
         <li><span class="ms">check_circle</span>Sumidos e aula experimental</li>
-        <li><span class="ms">check_circle</span>Professores sem limite</li>
+        <li><span class="ms">check_circle</span>Alunos e professores sem limite</li>
         <li><span class="ms">check_circle</span>Funciona sem internet</li>
-        <li><span class="ms">check_circle</span>Várias unidades na mesma conta</li>
+        <li><span class="ms">check_circle</span>Link do aluno e dos pais</li>
       </ul>
       <p class="pg rv"><span class="ms">lock</span><span>Pagamento pelo Mercado Pago: <b>Pix</b>, <b>cartão</b> (parcela no semestral e no anual) ou <b>boleto</b>. Sem renovação automática e sem multa.</span></p>
     </div>
@@ -218,6 +266,8 @@
         <h2>Perguntas frequentes</h2>
       </div>
       <div class="faq rv">
+        <details><summary>Como funciona a chamada por foto?<span class="ms">expand_more</span></summary>
+          <p>No fim do treino, tire uma foto da turma de frente. O Graduo encontra os rostos, sugere quem é cada um e você confirma com um toque. Na primeira vez você diz quem é quem; das próximas, ele já reconhece. Não precisa de catraca nem de câmera especial.</p></details>
         <details><summary>Preciso instalar alguma coisa?<span class="ms">expand_more</span></summary>
           <p>Não. O Graduo abre no navegador do celular ou do computador. Se quiser, adicione à tela inicial e ele abre como um app, em tela cheia.</p></details>
         <details><summary>Como funciona o teste grátis?<span class="ms">expand_more</span></summary>
