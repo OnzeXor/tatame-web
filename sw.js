@@ -2,7 +2,7 @@
 // Os dados (Supabase) não passam por aqui: o próprio app guarda a cópia dele.
 const V = new URL(self.location).searchParams.get('v') || '1';
 const CACHE = 'tatame-' + V;
-const BASE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const BASE = ['./app.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -19,13 +19,12 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   // página: sempre tenta a versão nova; sem internet, abre a guardada
   if (req.mode === 'navigate') {
-    // a página de convidados (convite.html) é só para quem não tem o app: não entra no cache
-    if (/\/convite\.html$/.test(url.pathname)) return;
+    // só o app (app.html) fica guardado; a página inicial e a de convidados abrem da internet
+    const ehApp = /\/app\.html$/.test(url.pathname);
     e.respondWith(fetch(req).then(r => {
-      const copia = r.clone();
-      caches.open(CACHE).then(c => c.put('./index.html', copia));
+      if (ehApp && r.ok) { const copia = r.clone(); caches.open(CACHE).then(c => c.put('./app.html', copia)); }
       return r;
-    }).catch(() => caches.match('./index.html')));
+    }).catch(() => caches.match('./app.html')));
     return;
   }
   // arquivos do app (nomes com hash), ícones e modelos de rosto: guardados na primeira vez
