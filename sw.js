@@ -19,6 +19,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   // página: sempre tenta a versão nova; sem internet, abre a guardada
   if (req.mode === 'navigate') {
+    // a página de convidados (convite.html) é só para quem não tem o app: não entra no cache
+    if (/\/convite\.html$/.test(url.pathname)) return;
     e.respondWith(fetch(req).then(r => {
       const copia = r.clone();
       caches.open(CACHE).then(c => c.put('./index.html', copia));
