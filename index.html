@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D0D0E">
-<title>Tatame · Chamada e gestão para academias de jiu-jitsu</title>
+<title>Graduo · Chamada e gestão para academias de jiu-jitsu</title>
 <meta name="description" content="Chamada em segundos, graduação, alunos sumidos e aula experimental no celular do professor. Teste 7 dias grátis. A partir de R$ 60 por mês.">
-<meta property="og:title" content="Tatame · A chamada da sua academia em segundos">
+<meta property="og:title" content="Graduo · A chamada da sua academia em segundos">
 <meta property="og:description" content="Presença, faixas e graus, alunos sumidos e aula experimental. Funciona no celular, até sem internet. 7 dias grátis.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -21,15 +21,15 @@
       var q = location.search, h = location.hash;
       if (/[?&]inicio\b/.test(q)) return;
       var vaiProApp = (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
-        || /access_token|error_description|type=recovery/.test(h) || /[?&](code|error_description|pagamento)=/.test(q)
+        || /access_token|error_description|type=recovery/.test(h) || /[?&](code|error_description|pagamento|entrar)=/.test(q)
         || Object.keys(localStorage).some(function (k) { return /^sb-.*-auth-token$/.test(k) && localStorage.getItem(k); });
       if (vaiProApp) location.replace('app.html' + q + h);
     } catch (e) {}
   })();
 </script>
-  <script type="module" crossorigin src="./assets/inicio-B8XeN1j2.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/config-Bk9FR_DR.js">
-  <link rel="modulepreload" crossorigin href="./assets/ui-C83_OoTa.js">
+  <script type="module" crossorigin src="./assets/inicio-h1bPD_4m.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/config-CA1qBLC1.js">
+  <link rel="modulepreload" crossorigin href="./assets/ui-l0Hoi7QW.js">
   <link rel="stylesheet" crossorigin href="./assets/config-7jYfaVq-.css">
   <link rel="stylesheet" crossorigin href="./assets/inicio-yxIslOP0.css">
 </head>
@@ -37,7 +37,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="marca" href="#topo" aria-label="Tatame, início"><span class="marca-ic" aria-hidden="true"></span><b>Tatame</b></a>
+    <a class="marca" href="#topo" aria-label="Graduo, início"><span class="marca-ic" aria-hidden="true"></span><b>Graduo</b></a>
     <nav class="nav-links" aria-label="Seções">
       <a href="#recursos">Recursos</a>
       <a href="#como">Como funciona</a>
@@ -92,7 +92,7 @@
   <section class="sec dor">
     <div class="wrap dor-in rv">
       <p class="eyebrow">Chega de caderno e planilha</p>
-      <h2>Você dá aula. O Tatame cuida do resto.</h2>
+      <h2>Você dá aula. O Graduo cuida do resto.</h2>
       <div class="dor-g">
         <div class="dor-i"><span class="x">Caderno de chamada molhado de suor</span><span class="ms">arrow_forward</span><span class="v">Chamada com um toque, salva na hora</span></div>
         <div class="dor-i"><span class="x">“Professor, quando eu gradúo?”</span><span class="ms">arrow_forward</span><span class="v">Faixa, grau e histórico de cada aluno</span></div>
@@ -113,7 +113,7 @@
         <article class="bx big rv">
           <span class="bx-ic"><span class="ms f">fact_check</span></span>
           <h3>Chamada por toque ou por foto</h3>
-          <p>Toque no nome de quem veio, ou tire uma foto da turma e o Tatame reconhece os alunos. A foto não sai do celular.</p>
+          <p>Toque no nome de quem veio, ou tire uma foto da turma e o Graduo reconhece os alunos. A foto não sai do celular.</p>
           <div class="mini-chamada" aria-hidden="true">
             <span class="mc on" style="--c:#2563EB">AL</span><span class="mc on" style="--c:#7C3AED">BR</span><span class="mc" style="--c:#E5E5E5;--fg:#333">CA</span><span class="mc on" style="--c:#7A4A22">DI</span><span class="mc on" style="--c:#111">EL</span><span class="mc" style="--c:#2563EB">FE</span><span class="mc on" style="--c:#E5E5E5;--fg:#333">GA</span>
           </div>
@@ -219,7 +219,7 @@
       </div>
       <div class="faq rv">
         <details><summary>Preciso instalar alguma coisa?<span class="ms">expand_more</span></summary>
-          <p>Não. O Tatame abre no navegador do celular ou do computador. Se quiser, adicione à tela inicial e ele abre como um app, em tela cheia.</p></details>
+          <p>Não. O Graduo abre no navegador do celular ou do computador. Se quiser, adicione à tela inicial e ele abre como um app, em tela cheia.</p></details>
         <details><summary>Como funciona o teste grátis?<span class="ms">expand_more</span></summary>
           <p>Você cria a conta, monta a academia e usa tudo por 7 dias, sem cartão. Para continuar, escolhe um plano e paga. Nada do que você cadastrou se perde.</p></details>
         <details><summary>Como eu pago?<span class="ms">expand_more</span></summary>
@@ -227,13 +227,13 @@
         <details><summary>Renova sozinho? Tem fidelidade?<span class="ms">expand_more</span></summary>
           <p>Não renova sozinho e não tem multa. Perto do vencimento, o app avisa o admin. Se não renovar, a academia fica pausada e os dados continuam guardados para quando você voltar.</p></details>
         <details><summary>Tenho mais de uma unidade. Como fica?<span class="ms">expand_more</span></summary>
-          <p>Cada unidade é uma academia no Tatame, com alunos, chamada e equipe próprios, e assinatura própria. Você entra em todas com a mesma conta e troca com um toque.</p></details>
+          <p>Cada unidade é uma academia no Graduo, com alunos, chamada e equipe próprios, e assinatura própria. Você entra em todas com a mesma conta e troca com um toque.</p></details>
         <details><summary>E a academia sem internet?<span class="ms">expand_more</span></summary>
-          <p>A chamada funciona sem sinal. O Tatame guarda tudo no celular e manda para o servidor quando a internet voltar.</p></details>
+          <p>A chamada funciona sem sinal. O Graduo guarda tudo no celular e manda para o servidor quando a internet voltar.</p></details>
         <details><summary>E as fotos dos alunos?<span class="ms">expand_more</span></summary>
-          <p>Na chamada por foto, a imagem é analisada no próprio celular e não é enviada para lugar nenhum. O Tatame guarda só uma “assinatura” do rosto, e só de quem autorizou (LGPD).</p></details>
+          <p>Na chamada por foto, a imagem é analisada no próprio celular e não é enviada para lugar nenhum. O Graduo guarda só uma “assinatura” do rosto, e só de quem autorizou (LGPD).</p></details>
         <details><summary>Funciona para outras artes marciais?<span class="ms">expand_more</span></summary>
-          <p>Hoje o Tatame é feito para o jiu-jitsu, com as faixas de adulto e infantil. Judô, karatê, taekwondo e muay thai estão a caminho.</p></details>
+          <p>Hoje o Graduo é feito para o jiu-jitsu, com as faixas de adulto e infantil. Judô, karatê, taekwondo e muay thai estão a caminho.</p></details>
       </div>
     </div>
   </section>
@@ -242,7 +242,7 @@
   <section class="fim">
     <div class="wrap fim-in rv">
       <h2>Sua próxima chamada pode levar 30 segundos.</h2>
-      <p>Teste o Tatame por 7 dias, sem cartão e sem compromisso.</p>
+      <p>Teste o Graduo por 7 dias, sem cartão e sem compromisso.</p>
       <a class="b b-dark b-lg" href="app.html?criar=1">Criar minha conta grátis<span class="ms">arrow_forward</span></a>
     </div>
   </section>
@@ -250,7 +250,7 @@
 
 <footer class="rod">
   <div class="wrap rod-in">
-    <a class="marca" href="#topo"><span class="marca-ic" aria-hidden="true"></span><b>Tatame</b></a>
+    <a class="marca" href="#topo"><span class="marca-ic" aria-hidden="true"></span><b>Graduo</b></a>
     <p>Chamada, graduação e alunos da sua academia.</p>
     <nav><a href="app.html">Entrar</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
   </div>

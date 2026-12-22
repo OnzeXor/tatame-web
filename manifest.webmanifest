@@ -1,6 +1,6 @@
 {
-  "name": "Tatame",
-  "short_name": "Tatame",
+  "name": "Graduo",
+  "short_name": "Graduo",
   "description": "Chamada, graduação e alunos da sua academia",
   "id": "./",
   "start_url": "./app.html",
