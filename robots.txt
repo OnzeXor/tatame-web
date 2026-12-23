@@ -1,0 +1,6 @@
+# Graduo: tudo liberado para buscadores e assistentes de IA, menos o app (área logada).
+User-agent: *
+Allow: /
+Disallow: /app.html
+
+Sitemap: https://graduo.app.br/sitemap.xml

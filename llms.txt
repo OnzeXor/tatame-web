@@ -1,0 +1,28 @@
+# Graduo
+
+> Graduo é um sistema de gestão para academias de jiu-jitsu, feito para o celular do professor. O destaque é a chamada por foto: o professor fotografa a turma e o app reconhece os alunos pelo rosto, no próprio celular, sem catraca e sem enviar a foto para a internet. Funciona no navegador (sem instalar), inclusive sem internet. Site: https://graduo.app.br
+
+## O que o Graduo faz
+- Chamada por foto da turma (reconhecimento facial no aparelho) e chamada por toque
+- Faixas e graus do jiu-jitsu, adulto e infantil, com histórico de graduações
+- Prontos para graduar: conta as aulas desde o último grau (número de aulas por grau definido pela academia; opção pode ser desligada)
+- Alunos sumidos, com mensagem pronta para o WhatsApp
+- Aula experimental e link para os alunos cadastrarem convidados
+- Link de evolução para o aluno e os pais (faixa, graus, treinos por mês)
+- Aniversariantes do mês, resumo de frequência e por professor
+- Professores com acesso próprio; várias unidades na mesma conta
+
+## Preços (por academia, alunos e professores sem limite)
+- Mensal: R$ 59 por mês
+- Semestral: R$ 294 a cada 6 meses (R$ 49 por mês)
+- Anual: R$ 468 por ano (R$ 39 por mês)
+- 7 dias grátis, sem cartão. Pagamento por Pix, cartão ou boleto (Mercado Pago). Sem renovação automática e sem fidelidade.
+
+## Privacidade
+- A foto da chamada é analisada no celular e não é enviada. Guarda-se só uma assinatura numérica do rosto, apenas de quem autorizou (LGPD).
+
+## Páginas
+- [Página inicial](https://graduo.app.br/): visão geral, planos e perguntas frequentes
+- [Sistema para academia de jiu-jitsu](https://graduo.app.br/sistema-para-academia-de-jiu-jitsu.html)
+- [Chamada por foto](https://graduo.app.br/chamada-por-foto.html): como funciona o reconhecimento e a privacidade
+- [Controle de faixas e graus](https://graduo.app.br/controle-de-faixas-e-graus.html): prontos para graduar e link de evolução
