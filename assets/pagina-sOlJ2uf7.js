@@ -1,0 +1,1 @@
+import"./config-D6jUpON9.js";/* empty css               */import{r as e}from"./ui-CuBkU_iA.js";document.querySelectorAll(`.marca-ic`).forEach(t=>{t.innerHTML=e});
