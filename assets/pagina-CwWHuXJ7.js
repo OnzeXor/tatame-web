@@ -1,1 +1,0 @@
-import"./config-BDwWl1kr.js";/* empty css               */import{r as e}from"./ui-BoocXMxl.js";document.querySelectorAll(`.marca-ic`).forEach(t=>{t.innerHTML=e});
