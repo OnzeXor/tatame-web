@@ -1,0 +1,40 @@
+import{L as e,O as t,U as n,V as r,_ as i,a,b as o,h as s,i as c,j as l,p as u,v as d,x as f,y as p}from"./config-DSJSAtRK.js";/* empty css              */var m=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31a8.2 8.2 0 1 1 6.95 3.85Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.96-.15.17-.29.19-.54.06a6.73 6.73 0 0 1-3.36-2.93c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.16-.47-.28Z"/></svg>`,h=e=>`<span class="ms">${e}</span>`,g=new URLSearchParams(location.search).get(`c`)||``,_=document.getElementById(`cv`),v={get:e=>{try{return localStorage.getItem(e)||``}catch{return``}},set:(e,t)=>{try{localStorage.setItem(e,t)}catch{}}},y=[[`Amigo`,`m`],[`Amiga`,`f`],[`Irmão`,`m`],[`Irmã`,`f`],[`Filho`,`m`],[`Filha`,`f`],[`Primo`,`m`],[`Prima`,`f`],[`Namorado`,`m`],[`Namorada`,`f`],[`Marido`,`m`],[`Esposa`,`f`],[`Pai`,`m`],[`Mãe`,`f`],[`Sobrinho`,`m`],[`Sobrinha`,`f`],[`Tio`,`m`],[`Tia`,`f`],[`Cunhado`,`m`],[`Cunhada`,`f`],[`Colega de trabalho`,`m`],[`Colega de trabalho `,`f`],[`Vizinho`,`m`],[`Vizinha`,`f`]],b=([e,t])=>e.trim()===`Colega de trabalho`?`Colega de trabalho (${t===`f`?`ela`:`ele`})`:e;async function x(e,t){let n=await fetch(`${a}/rest/v1/rpc/${e}`,{method:`POST`,headers:{"Content-Type":`application/json`,apikey:c,Authorization:`Bearer ${c}`},body:JSON.stringify(t)}),r=await n.json().catch(()=>null);if(!n.ok)throw Error(r?.message||`Não deu certo. Tente de novo.`);return r}function S(t){let n=d(e(),t);return`${n===0?`hoje`:n===1?`amanhã`:r(t).toLowerCase()}, ${u(t).slice(0,5)}`}function C(e){let t=e.genero===`f`,n=S(e.data);return`Mestre, coloquei como ${t?`convidada`:`convidado`} ${t?`a`:`o`} ${l(e.nome)} pra ${n}. ${t?`Ela`:`Ele`} é ${t?`minha`:`meu`} ${e.parentesco.trim().toLowerCase()} e já está lá no app.`}function w(e,t){_.innerHTML=`<main class="cv-wrap"><div class="card cv-card center">${h(`error`)}<h1>${o(e)}</h1><p class="muted">${o(t)}</p></div></main>`}async function T(){if(!g)return w(`Link incompleto`,`Peça o link de convidados de novo para a academia.`);let e;try{e=await x(`convite_info`,{p_codigo:g})}catch{return w(`Sem conexão`,`Confira a internet e abra o link de novo.`)}if(!e)return w(`Link fora do ar`,`Este link não está mais valendo. Peça o link novo para a academia.`);document.title=`Convidar para a ${e.nome}`,E(e)}function E(e,r={}){let a=e.dias||[],c=r.data||a[0]||``;_.innerHTML=`<main class="cv-wrap">
+    <header class="cv-head">
+      ${e.foto_url?`<img src="${o(e.foto_url)}" alt="" class="cv-foto">`:``}
+      <p class="cv-kicker">${h(`group_add`)}Aula experimental</p>
+      <h1>${o(e.nome)}</h1>
+      <p class="muted">Vai trazer alguém para treinar? Cadastre aqui. A academia recebe o nome na hora.</p>
+    </header>
+    <form class="card cv-card" id="cvForm" novalidate>
+      <div class="fields">
+        <div class="f full"><label for="quem">Seu nome (aluno)</label><input id="quem" name="quem" autocomplete="name" autocapitalize="words" maxlength="120" value="${o(r.quem??v.get(`tatame.convite.quem`))}" required></div>
+        <div class="cv-sep full">Quem você vai trazer</div>
+        <div class="f full"><label for="nome">Nome completo do convidado</label><input id="nome" name="nome" autocomplete="off" autocapitalize="words" maxlength="120" value="${o(r.nome||``)}" required></div>
+        <div class="f"><label for="cpf">CPF do convidado</label><input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" value="${o(r.cpf||``)}" required></div>
+        <div class="f"><label for="par">Ele(a) é seu/sua</label><select id="par" name="par" required>
+          <option value="">Escolha</option>
+          ${y.map((e,t)=>`<option value="${t}" ${String(r.par)===String(t)?`selected`:``}>${o(b(e))}</option>`).join(``)}
+        </select></div>
+        <div class="f"><label for="tel">WhatsApp do convidado <span class="opc">(opcional)</span></label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="(41) 99999-9999" value="${o(r.tel||``)}"></div>
+        <div class="f"><label for="idade">Idade <span class="opc">(opcional)</span></label><input id="idade" name="idade" type="number" inputmode="numeric" min="1" max="100" value="${o(r.idade||``)}"></div>
+        <div class="f full"><label>Dia da aula</label>
+          ${a.length?`<div class="chips cv-dias" role="radiogroup">${a.map(e=>`<label class="chip cv-dia"><input type="radio" name="data" value="${e}" ${e===c?`checked`:``}><span>${o(s(n(e)))}${/\d\d\/\d\d/.test(n(e))?``:` <small>${u(e).slice(0,5)}</small>`}</span></label>`).join(``)}</div>`:`<p class="muted small">A academia não tem aula marcada nos próximos dias. Fale com o professor.</p>`}
+        </div>
+      </div>
+      <p class="cv-erro" id="cvErro" role="alert" hidden></p>
+      <button class="btn btn-fill cv-enviar" type="submit" ${a.length?``:`disabled`}>${h(`check`)}Cadastrar convidado</button>
+      <p class="muted small cv-lgpd">${h(`lock`)}Os dados vão só para a ${o(e.nome)}, para a aula experimental.</p>
+    </form>
+  </main>`;let l=document.getElementById(`cvForm`);l.cpf.addEventListener(`input`,()=>{l.cpf.value=t(l.cpf.value)}),l.addEventListener(`submit`,async t=>{t.preventDefault();let n={quem:l.quem.value.trim().replace(/\s+/g,` `),nome:l.nome.value.trim().replace(/\s+/g,` `),cpf:l.cpf.value,par:l.par.value,tel:l.tel.value.trim(),idade:l.idade.value,data:l.querySelector(`[name=data]:checked`)?.value||``},r=(e,t)=>{let n=document.getElementById(`cvErro`);n.textContent=e,n.hidden=!1,t?.focus()};if(n.quem.length<2)return r(`Digite o seu nome.`,l.quem);if(n.nome.length<2)return r(`Digite o nome do convidado.`,l.nome);if(!i(n.cpf))return r(`CPF inválido. Confira os números.`,l.cpf);if(n.par===``)return r(`Escolha o que o convidado é seu.`,l.par);if(n.tel&&![10,11,12,13].includes(p(n.tel).length))return r(`WhatsApp inválido. Use DDD + número.`,l.tel);if(!n.data)return r(`Escolha o dia da aula.`);let[a,o]=y[+n.par],s=l.querySelector(`.cv-enviar`);s.disabled=!0,s.innerHTML=`${h(`progress_activity`)}Cadastrando…`;try{await x(`convidar`,{p_codigo:g,p_quem:n.quem,p_nome:n.nome,p_cpf:p(n.cpf),p_telefone:p(n.tel)||null,p_parentesco:a.trim(),p_data:n.data,p_idade:parseInt(n.idade,10)||null})}catch(e){return s.disabled=!1,s.innerHTML=`${h(`check`)}Cadastrar convidado`,r(e.message)}v.set(`tatame.convite.quem`,n.quem),D(e,{...n,parentesco:a,genero:o})})}function D(e,t){let n=C(t);_.innerHTML=`<main class="cv-wrap">
+    <div class="card cv-card">
+      <div class="cv-ok">${h(`check_circle`)}</div>
+      <h1 class="center">${o(f(t.nome))} está na lista!</h1>
+      <p class="muted center">Aula experimental na ${o(e.nome)}, ${o(S(t.data))}. Agora avise o professor no grupo da academia:</p>
+      <pre class="invite" id="cvMsg">${o(n)}</pre>
+      <div class="cv-acoes">
+        <a class="btn btn-wa" id="cvWa" href="https://wa.me/?text=${encodeURIComponent(n)}" target="_blank" rel="noopener">${m}Mandar no grupo</a>
+        <button class="btn btn-tonal" type="button" id="cvCopiar">${h(`content_copy`)}Copiar mensagem</button>
+      </div>
+      <button class="btn btn-text cv-outro" type="button" id="cvOutro">${h(`person_add`)}Cadastrar outro convidado</button>
+    </div>
+  </main>`,document.getElementById(`cvCopiar`).addEventListener(`click`,async e=>{try{await navigator.clipboard.writeText(n),e.currentTarget.innerHTML=`${h(`check`)}Copiada`}catch{let e=document.createRange();e.selectNodeContents(document.getElementById(`cvMsg`)),getSelection().removeAllRanges(),getSelection().addRange(e)}}),document.getElementById(`cvOutro`).addEventListener(`click`,()=>E(e,{quem:t.quem}))}T();

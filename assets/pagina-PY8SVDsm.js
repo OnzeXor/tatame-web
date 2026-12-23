@@ -1,1 +1,0 @@
-import"./config-DklFbWS7.js";/* empty css               */import{r as e}from"./ui-DYIsSG7P.js";document.querySelectorAll(`.marca-ic`).forEach(t=>{t.innerHTML=e});
