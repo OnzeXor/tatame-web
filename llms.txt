@@ -1,10 +1,10 @@
 # Graduo
 
-> Graduo é um sistema de gestão para academias de jiu-jitsu, feito para o celular do professor. O destaque é a chamada por foto: o professor fotografa a turma e o app reconhece os alunos pelo rosto, no próprio celular, sem catraca e sem enviar a foto para a internet. Funciona no navegador (sem instalar), inclusive sem internet. Site: https://graduo.app.br
+> Graduo é um sistema de gestão para academias de artes marciais (jiu-jitsu, judô, karatê, taekwondo, hapkido, muay thai, kung fu e outras), feito para o celular do professor. O destaque é a chamada por foto: o professor fotografa a turma e o app reconhece os alunos pelo rosto, no próprio celular, sem catraca e sem enviar a foto para a internet. Funciona no navegador (sem instalar), inclusive sem internet. Site: https://graduo.app.br
 
 ## O que o Graduo faz
 - Chamada por foto da turma (reconhecimento facial no aparelho) e chamada por toque
-- Faixas e graus do jiu-jitsu, adulto e infantil, com histórico de graduações
+- Faixas e graus de cada arte marcial (escolhida ao criar a academia), com histórico de graduações
 - Prontos para graduar: conta as aulas desde o último grau (número de aulas por grau definido pela academia; opção pode ser desligada)
 - Alunos sumidos, com mensagem pronta para o WhatsApp
 - Aula experimental e link para os alunos cadastrarem convidados
@@ -23,6 +23,13 @@
 
 ## Páginas
 - [Página inicial](https://graduo.app.br/): visão geral, planos e perguntas frequentes
+- [Sistema para academia de artes marciais](https://graduo.app.br/sistema-para-academia-de-artes-marciais.html)
 - [Sistema para academia de jiu-jitsu](https://graduo.app.br/sistema-para-academia-de-jiu-jitsu.html)
+- [Sistema para academia de judô](https://graduo.app.br/sistema-para-academia-de-judo.html)
+- [Sistema para academia de karatê](https://graduo.app.br/sistema-para-academia-de-karate.html)
+- [Sistema para academia de taekwondo](https://graduo.app.br/sistema-para-academia-de-taekwondo.html)
+- [Sistema para academia de hapkido](https://graduo.app.br/sistema-para-academia-de-hapkido.html)
+- [Sistema para academia de muay thai](https://graduo.app.br/sistema-para-academia-de-muay-thai.html)
+- [Sistema para academia de kung fu](https://graduo.app.br/sistema-para-academia-de-kung-fu.html)
 - [Chamada por foto](https://graduo.app.br/chamada-por-foto.html): como funciona o reconhecimento e a privacidade
 - [Controle de faixas e graus](https://graduo.app.br/controle-de-faixas-e-graus.html): prontos para graduar e link de evolução
