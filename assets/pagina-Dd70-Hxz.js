@@ -1,0 +1,1 @@
+import"./config-ChVZNkti.js";/* empty css               */import{r as e}from"./ui-CXW-Q2Hf.js";document.querySelectorAll(`.marca-ic`).forEach(t=>{t.innerHTML=e});
